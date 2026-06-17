@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resolutionize</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    
+    <!-- Header -->
+    <div class="popup-header">
+      <div class="popup-logo">Resolutionize</div>
+      <div class="popup-subtitle">Enhance Resolution in Videos</div>
+      <div class="popup-status inactive" id="popup-status">
+        <span class="status-dot"></span>
+        <span id="popup-status-text">Inactive</span>
+      </div>
+    </div>
+
+    <!-- Master Toggle -->
+    <div class="toggle-section">
+      <input type="checkbox" class="toggle-switch" id="master-toggle" title="Toggle Enhancement">
+    </div>
+
+    <!-- Video Info -->
+    <div class="video-info" id="video-info">
+      <span class="video-info-dot"></span>
+      <span id="video-info-text">Scanning for video...</span>
+    </div>
+
+    <!-- Color Grading -->
+    <div class="section-card">
+      <div class="section-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/>
+          <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/>
+          <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/>
+          <circle cx="6.5" cy="12" r=".5" fill="currentColor"/>
+          <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>
+        </svg>
+        Color Grading
+      </div>
+      <div class="grade-cards">
+        <div class="grade-card" data-grade="1" id="grade-cinematic">
+          <div class="grade-card-icon">🎬</div>
+          <div class="grade-card-name">Cinematic</div>
+          <div class="grade-card-desc">Teal & Orange film look</div>
+        </div>
+        <div class="grade-card" data-grade="2" id="grade-vivid">
+          <div class="grade-card-icon">🌈</div>
+          <div class="grade-card-name">Vivid</div>
+          <div class="grade-card-desc">Punchy saturated colors</div>
+        </div>
+        <div class="grade-card" data-grade="3" id="grade-natural">
+          <div class="grade-card-icon">🌿</div>
+          <div class="grade-card-name">Natural</div>
+          <div class="grade-card-desc">Balanced subtle warmth</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Enhancement Settings -->
+    <div class="section-card">
+      <div class="section-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/>
+          <line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/>
+          <line x1="1" y1="14" x2="7" y2="14"/>
+          <line x1="9" y1="8" x2="15" y2="8"/>
+          <line x1="17" y1="16" x2="23" y2="16"/>
+        </svg>
+        Enhancement Settings
+      </div>
+      <div class="slider-group">
+        <!-- Intensity (Master) -->
+        <div class="slider-item">
+          <div class="slider-header">
+            <span class="slider-label">Intensity</span>
+            <span class="slider-value" id="intensity-value">50%</span>
+          </div>
+          <input type="range" class="slider-track" id="slider-intensity" min="0" max="100" value="50">
+          <div class="preset-row">
+            <button class="preset-btn" data-preset="25">Light</button>
+            <button class="preset-btn active" data-preset="50">Medium</button>
+            <button class="preset-btn" data-preset="75">Heavy</button>
+            <button class="preset-btn" data-preset="100">Ultra</button>
+          </div>
+        </div>
+
+        <!-- Sharpness -->
+        <div class="slider-item">
+          <div class="slider-header">
+            <span class="slider-label">Sharpness</span>
+            <span class="slider-value" id="sharpness-value">50%</span>
+          </div>
+          <input type="range" class="slider-track" id="slider-sharpness" min="0" max="100" value="50">
+        </div>
+
+        <!-- Contrast -->
+        <div class="slider-item">
+          <div class="slider-header">
+            <span class="slider-label">Contrast</span>
+            <span class="slider-value" id="contrast-value">50%</span>
+          </div>
+          <input type="range" class="slider-track" id="slider-contrast" min="0" max="100" value="50">
+        </div>
+
+        <!-- Saturation -->
+        <div class="slider-item">
+          <div class="slider-header">
+            <span class="slider-label">Saturation</span>
+            <span class="slider-value" id="saturation-value">50%</span>
+          </div>
+          <input type="range" class="slider-track" id="slider-saturation" min="0" max="100" value="50">
+        </div>
+
+        <!-- Brightness -->
+        <div class="slider-item">
+          <div class="slider-header">
+            <span class="slider-label">Brightness</span>
+            <span class="slider-value" id="brightness-value">50%</span>
+          </div>
+          <input type="range" class="slider-track" id="slider-brightness" min="0" max="100" value="50">
+        </div>
+
+        <!-- Noise Reduction -->
+        <div class="slider-item">
+          <div class="slider-header">
+            <span class="slider-label">Noise Reduction</span>
+            <span class="slider-value" id="noiseReduction-value">30%</span>
+          </div>
+          <input type="range" class="slider-track" id="slider-noiseReduction" min="0" max="100" value="30">
+        </div>
+
+        <!-- Vignette -->
+        <div class="slider-item">
+          <div class="slider-header">
+            <span class="slider-label">Vignette</span>
+            <span class="slider-value" id="vignetteStrength-value">15%</span>
+          </div>
+          <input type="range" class="slider-track" id="slider-vignetteStrength" min="0" max="100" value="15">
+        </div>
+      </div>
+    </div>
+
+    <!-- Per-Site Profile -->
+    <div class="section-card">
+      <div class="section-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="2" y1="12" x2="22" y2="12"/>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+        </svg>
+        Site Profile
+      </div>
+      <div class="profile-section">
+        <span class="profile-site" id="profile-site">—</span>
+        <button class="profile-btn" id="profile-save">Save</button>
+        <button class="profile-btn reset" id="profile-reset">Reset</button>
+      </div>
+    </div>
+
+    <!-- Keyboard Shortcuts -->
+    <div class="section-card">
+      <div class="section-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <rect x="2" y="4" width="20" height="16" rx="2" ry="2"/>
+          <path d="M6 8h.001M10 8h.001M14 8h.001M18 8h.001"/>
+          <path d="M8 12h8"/>
+          <path d="M6 16h.001M18 16h.001"/>
+        </svg>
+        Keyboard Shortcuts
+      </div>
+      <div class="shortcuts-grid">
+        <div class="shortcut-item">
+          <div class="shortcut-keys">
+            <span class="shortcut-key">Alt</span>
+            <span class="shortcut-key">R</span>
+          </div>
+          <span class="shortcut-desc">Toggle</span>
+        </div>
+        <div class="shortcut-item">
+          <div class="shortcut-keys">
+            <span class="shortcut-key">Alt</span>
+            <span class="shortcut-key">G</span>
+          </div>
+          <span class="shortcut-desc">Color Grade</span>
+        </div>
+        <div class="shortcut-item">
+          <div class="shortcut-keys">
+            <span class="shortcut-key">Alt</span>
+            <span class="shortcut-key">↑</span>
+          </div>
+          <span class="shortcut-desc">Intensity +</span>
+        </div>
+        <div class="shortcut-item">
+          <div class="shortcut-keys">
+            <span class="shortcut-key">Alt</span>
+            <span class="shortcut-key">↓</span>
+          </div>
+          <span class="shortcut-desc">Intensity −</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="popup-footer">
+      <div class="popup-footer-text">
+        <span class="popup-footer-version">Resolutionize v1.0.0</span> — GPU Enhanced Video
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
